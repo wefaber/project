@@ -13,15 +13,16 @@ project <nombre> [--docs] [--agent]
 
 ## Qué crea
 
-- Vite + React 19 + TypeScript strict con **SWC** (`@vitejs/plugin-react-swc`), sin Babel ni React Compiler.
+- Vite + React 19 + TypeScript strict con **SWC** (`@vitejs/plugin-react-swc`), sin Babel ni React Compiler. Vite corre sobre Bun (`bun --bun vite`) para que el config pueda importar paquetes TS del kit.
 - Tailwind v4 + `@wefaber/tokens` (tema `forest`) + `@wefaber/ui` + `runeicons-react`, `motion`, `animejs`.
 - `.oxlintrc.json` extendiendo `@wefaber/config/oxlint.json` y `.oxfmtrc.json`.
 - Scripts: `typecheck`, `lint`, `format`, `format:check`, `test`, `quality` (`wefaber-quality src --max-issues 0`), `slop` (`wefaber-slop src --max-slop 15`) y `check` (corre todo).
 - CI `.github/workflows/checks.yml` llamando al workflow reusable de `wefaber/.github` (`ci.yml@main`), así quality y slop corren también en GitHub.
-- Anotación de UI en dev (`tools/annotate.ts`): `Alt+Shift+A` marca un elemento; al guardar escribe `fixes/annotations/<proyecto>.json` y además exporta MD/JSON. Solo existe en `vite dev`.
+- Anotación de UI en dev con `@wefaber/annotate`: `Alt+Shift+A` marca un elemento; al guardar crea un JSON histórico en `fixes/annotations/<proyecto>/<timestamp>.json` (un archivo por guardado) y además exporta MD/JSON. Solo existe en `vite dev`.
 - Git: `main` + `dev` (queda en `dev`) con commit inicial `chore: scaffold inicial [v0.0.0]`.
 - `docs` completos cuando lo usa un agente o se pasa `--docs`.
-- `typescript@~6.0.3` fijado: `@wefaber/quality` lee el AST con la API clásica de TypeScript y TypeScript 7 la rompe.
+- TypeScript 7 latest y `@wefaber/quality@^0.2.0` (API nueva `typescript/async` + `typescript/ast`, compatible con Bun en Linux).
+- Política de merge automática: hook `pre-push` que aplica solo merge commit en GitHub (sin squash ni rebase) al publicar el repo.
 
 ## Desarrollo
 
@@ -46,8 +47,9 @@ bun add -g github:wefaber/project
 
 En esta PC, `~/.bun/install/global` lo instala con `bun add -g file:E:/Proyectos/_tools/project` o por link directo.
 
-Después de publicar un proyecto, aplicar la política de merge (solo merge commit):
+La política de merge (solo merge commit) se aplica sola: `project` instala un hook `pre-push` que hace `PATCH` del repo en GitHub con `gh` antes de cada push. Si `gh` falta o falla, avisa por stderr y no bloquea el push. Para aplicarla a mano o a toda una org sigue existiendo `merge-policy.ts`:
 
 ```bash
 bun merge-policy.ts <org>/<repo>
+bun merge-policy.ts --org <org>
 ```

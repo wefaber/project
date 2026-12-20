@@ -18,8 +18,7 @@ Extends the WeFaber house architecture (`~/.claude/standards/ARCHITECTURE.md`). 
 
 ```text
 src/          application code
-tools/        dev tooling (annotate.ts)
-fixes/        annotations saved from dev (fixes/annotations/<project>.json)
+fixes/        annotations saved from dev (fixes/annotations/<project>/<timestamp>.json)
 docs/         documentation and ADRs
 ```
 
@@ -31,7 +30,7 @@ docs/         documentation and ADRs
 
 - `bun run check` runs typecheck, oxlint (`@wefaber/config`), oxfmt, tests, `wefaber-quality` and `wefaber-slop`.
 - CI: `.github/workflows/checks.yml` calls `wefaber/.github/.github/workflows/ci.yml@main`.
-- Annotations live in `fixes/annotations/`.
+- Annotations live in `fixes/annotations/<project>/`, one timestamped JSON per save.
 
 ## Deploy
 

@@ -4,7 +4,7 @@
 
 ## Stack
 
-Vite + React 19 + TypeScript (strict), SWC, Tailwind v4, `@wefaber/tokens`, `@wefaber/ui`, `runeicons-react`, motion, animejs, oxlint, oxfmt, `@wefaber/quality`, `@wefaber/slop`.
+Vite (on Bun) + React 19 + TypeScript (strict), SWC, Tailwind v4, `@wefaber/tokens`, `@wefaber/ui`, `runeicons-react`, motion, animejs, `@wefaber/annotate`, oxlint, oxfmt, `@wefaber/quality`, `@wefaber/slop`.
 
 ## Getting started
 
@@ -14,13 +14,12 @@ bun dev
 bun run check
 ```
 
-Annotations made in dev with the overlay (`Alt+Shift+A`) are saved to `fixes/annotations/`.
+Annotations made in dev with the overlay (`Alt+Shift+A`, `@wefaber/annotate`) are saved to `fixes/annotations/<project>/<timestamp>.json`, one file per save (history is kept).
 
 ## Structure
 
 - `src/` — application code (`app/`, `features/`, `components/`, `lib/`, `styles/`, `i18n/` as it grows).
-- `tools/annotate.ts` — dev-only UI annotation overlay.
-- `fixes/annotations/` — JSON annotation snapshots written by the overlay.
+- `fixes/annotations/` — historical JSON annotations written by the dev overlay (one file per save).
 - `docs/` — index of project documentation.
 - `ARCHITECTURE.md`, `DESIGN.md` — project specifics; both extend the WeFaber house standards.
 

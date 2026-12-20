@@ -18,8 +18,9 @@ export const DEV_DEPS = [
   '@tailwindcss/postcss',
   '@vitejs/plugin-react-swc',
   '@wefaber/config',
-  '@wefaber/quality',
+  '@wefaber/quality@^0.2.0',
   '@wefaber/slop',
+  '@wefaber/annotate@^0.1.2',
 ]
 
 /** Ya vienen con el template `react-ts` de Vite. */
@@ -64,7 +65,6 @@ export const REQUIRED_FILES = [
   '.oxfmtrc.json',
   '.oxlintrc.json',
   'vite.config.ts',
-  'tools/annotate.ts',
 ]
 
 /** Workflow de CI obligatorio: checks.yml llama al CI reusable de wefaber/.github (ci.yml@main). */
@@ -73,8 +73,9 @@ export const REQUIRED_WORKFLOWS = ['checks.yml']
 /**
  * Política de merge de la casa: solo merge commit. Squash y rebase quedan
  * deshabilitados en el repo, así GitHub ni siquiera muestra la opción y el
- * historial (commits de la rama + merge) se preserva siempre. La aplica
- * `merge-policy.ts` tras publicar el repo (el scaffold no crea el remoto).
+ * historial (commits de la rama + merge) se preserva siempre. `project`
+ * instala un hook pre-push que la aplica solo al publicar; `merge-policy.ts`
+ * sirve para aplicarla a mano o a todos los repos de una org.
  */
 export const MERGE_POLICY = {
   allow_merge_commit: true,

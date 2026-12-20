@@ -19,6 +19,7 @@ import {
   REMOVED_TEMPLATE_DEPS,
   RUNTIME_DEPS,
 } from './baseline.ts'
+import { installMergePolicyHook } from './merge-hook.ts'
 
 const TEMPLATE = 'react-ts'
 const CONFIGS = resolve(import.meta.dir, 'configs')
@@ -78,9 +79,8 @@ await bun(
 // 2. Extras: runtime del kit + dev tooling (SWC, Tailwind, oxfmt, quality, slop).
 await bun(['add', ...RUNTIME_DEPS], dir)
 await bun(['add', '-d', ...DEV_DEPS], dir)
-// @wefaber/quality lee el AST con la API de TypeScript; TypeScript 7 (template)
-// ya no la expone y rompe el gate. Se fija la última 6.x con compilador clásico.
-await bun(['add', '-d', 'typescript@~6.0.3'], dir)
+// TypeScript 7 latest: @wefaber/quality 0.2.0 usa la API nueva (typescript/async + typescript/ast).
+await bun(['add', '-d', 'typescript@latest'], dir)
 if (REMOVED_TEMPLATE_DEPS.length > 0) {
   await bun(['remove', ...REMOVED_TEMPLATE_DEPS], dir)
 }
@@ -90,10 +90,8 @@ copyFileSync(resolve(CONFIGS, 'vite.config.ts'), resolve(dir, 'vite.config.ts'))
 copyFileSync(resolve(CONFIGS, '.oxfmtrc.json'), resolve(dir, '.oxfmtrc.json'))
 copyFileSync(resolve(CONFIGS, 'oxlintrc.json'), resolve(dir, '.oxlintrc.json'))
 
-// 3a. Herramienta de anotación de UI (dev-only): marcar elementos y guardar
-//     las anotaciones en fixes/annotations/<proyecto>.json (además de exportar MD/JSON).
-mkdirSync(resolve(dir, 'tools'), { recursive: true })
-copyFileSync(resolve(CONFIGS, 'annotate.ts'), resolve(dir, 'tools/annotate.ts'))
+// 3a. Anotación de UI (dev-only) desde @wefaber/annotate: cada guardado crea un
+//     JSON histórico en fixes/annotations/<proyecto>/<timestamp>.json.
 mkdirSync(resolve(dir, 'fixes/annotations'), { recursive: true })
 writeFileSync(resolve(dir, 'fixes/annotations/.gitkeep'), '')
 
@@ -102,7 +100,15 @@ writeFileSync(resolve(dir, 'fixes/annotations/.gitkeep'), '')
 //     reusable de la casa (wefaber/.github/.github/workflows/ci.yml@main).
 patch('package.json', (src) => {
   const pkg = JSON.parse(src)
-  pkg.scripts = { ...pkg.scripts, ...QUALITY_SCRIPTS }
+  pkg.scripts = {
+    ...pkg.scripts,
+    // Vite corre sobre Bun: así vite.config.ts puede importar paquetes TS del kit
+    // (@wefaber/annotate) sin el type stripping de Node sobre node_modules.
+    dev: 'bun --bun vite',
+    build: 'tsc -b && bun --bun vite build',
+    preview: 'bun --bun vite preview',
+    ...QUALITY_SCRIPTS,
+  }
   return `${JSON.stringify(pkg, null, 2)}\n`
 })
 mkdirSync(resolve(dir, '.github/workflows'), { recursive: true })
@@ -249,7 +255,14 @@ if (isAgent) {
     '\nSin docs de proyecto: pasá --docs (o usalo desde un agente) para crear README, ARCHITECTURE y DESIGN.',
   )
 }
-console.log(
-  `\nAl publicar el repo en GitHub, aplicar la política de merge (solo merge commit):` +
-    `\n  bun ${resolve(import.meta.dir, 'merge-policy.ts')} <org>/${name}`,
-)
+const hook = installMergePolicyHook(dir)
+if (hook === 'installed' || hook === 'present') {
+  console.log(
+    '\nPolítica de merge (solo merge commit): se aplica automáticamente al hacer push a GitHub (hook pre-push).',
+  )
+} else {
+  console.log(
+    `\nNo se pudo instalar el hook pre-push (${hook}); al publicar en GitHub aplicá:` +
+      `\n  bun ${resolve(import.meta.dir, 'merge-policy.ts')} <org>/${name}`,
+  )
+}
