@@ -20,7 +20,7 @@ export const DEV_DEPS = [
   '@wefaber/config',
   '@wefaber/quality@^0.2.0',
   '@wefaber/slop',
-  '@wefaber/annotate@^0.1.2',
+  '@wefaber/annotate@^0.2.0',
 ]
 
 /** Ya vienen con el template `react-ts` de Vite. */

@@ -16,10 +16,13 @@ bun run check
 
 Annotations made in dev with the overlay (`Alt+Shift+A`, `@wefaber/annotate`) are saved to `fixes/annotations/<project>/<timestamp>.json`, one file per save (history is kept).
 
+Project memory lives in `memory/index.md`: read it before working and update it with durable decisions, conventions and learnings.
+
 ## Structure
 
 - `src/` — application code (`app/`, `features/`, `components/`, `lib/`, `styles/`, `i18n/` as it grows).
 - `fixes/annotations/` — historical JSON annotations written by the dev overlay (one file per save).
+- `memory/` — project-local memory for agents (`memory/index.md` is the entry point).
 - `docs/` — index of project documentation.
 - `ARCHITECTURE.md`, `DESIGN.md` — project specifics; both extend the WeFaber house standards.
 

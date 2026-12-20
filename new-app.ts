@@ -20,6 +20,7 @@ import {
   RUNTIME_DEPS,
 } from './baseline.ts'
 import { installMergePolicyHook } from './merge-hook.ts'
+import { MEMORY_FILES, renderMemoryFile } from './memory.ts'
 
 const TEMPLATE = 'react-ts'
 const CONFIGS = resolve(import.meta.dir, 'configs')
@@ -201,6 +202,20 @@ if (isAgent) {
   writeFileSync(resolve(dir, 'docs/README.md'), fill('docs-README.md'))
 }
 
+// 5c. Memoria propia del proyecto (siempre): carpeta memory/ con el mismo formato
+//     que la memoria compartida (frontmatter name/description + índice), para que
+//     los agentes lean y actualicen ahí el conocimiento durable del repo.
+const memoryDocs = resolve(CONFIGS, 'memory')
+const today = new Date().toISOString().slice(0, 10)
+mkdirSync(resolve(dir, 'memory'), { recursive: true })
+for (const file of MEMORY_FILES) {
+  const template = readFileSync(resolve(memoryDocs, file), 'utf8')
+  writeFileSync(
+    resolve(dir, 'memory', file),
+    renderMemoryFile(template, name, today),
+  )
+}
+
 // 6. Formatear con oxfmt usando las reglas de .oxfmtrc.json.
 await bun(['x', 'oxfmt', '--write', '.'], dir)
 
@@ -246,6 +261,9 @@ await git(['branch', 'dev'], dir)
 await git(['checkout', 'dev'], dir)
 
 console.log(`\nListo: ${dir}\n  cd ${name}\n  bun dev`)
+console.log(
+  `\nMemoria del proyecto: memory/index.md (lectura y escritura para agentes; completá los [TODO]).`,
+)
 if (isAgent) {
   console.log(
     '\nDocs creados (README.md, ARCHITECTURE.md, DESIGN.md, docs/README.md): completá cada [TODO] con el pedido real.',
