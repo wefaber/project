@@ -24,7 +24,7 @@ project --update
 - Memoria propia del proyecto en `memory/` (`index.md`, `overview.md`, `decisions.md`, `ways-of-working.md`, `learnings.md`), con el mismo formato que la memoria compartida (frontmatter `name`/`description`), para que los agentes lean y actualicen ahí el conocimiento durable del repo. Se crea siempre, con o sin `--docs`.
 - Git: `main` + `dev` (queda en `dev`) con commit inicial `chore: scaffold inicial [v0.0.0]`.
 - `docs` completos cuando lo usa un agente o se pasa `--docs`.
-- TypeScript 7 latest y `@wefaber/quality@^0.2.0` (API nueva `typescript/async` + `typescript/ast`, compatible con Bun en Linux).
+- TypeScript 7 latest y `@wefaber/quality@^0.3.0` (API nueva `typescript/async` + `typescript/ast`, compatible con Bun en Linux).
 - Política de merge automática: hook `pre-push` que aplica solo merge commit en GitHub (sin squash ni rebase) al publicar el repo.
 
 ## Desarrollo

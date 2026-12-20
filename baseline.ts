@@ -18,7 +18,7 @@ export const DEV_DEPS = [
   '@tailwindcss/postcss',
   '@vitejs/plugin-react-swc',
   '@wefaber/config',
-  '@wefaber/quality@^0.2.0',
+  '@wefaber/quality@^0.3.0',
   '@wefaber/slop',
   '@wefaber/annotate@^0.2.0',
 ]
