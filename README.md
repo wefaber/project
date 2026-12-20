@@ -6,10 +6,12 @@ Comando `project` de WeFaber: crea un proyecto Vite nuevo con el stack de la cas
 
 ```bash
 project <nombre> [--docs] [--agent]
+project --update
 ```
 
 - `<nombre>`: carpeta del proyecto; se crea dentro del directorio actual (correr desde `E:\Proyectos\<org>`).
 - `--docs` / `--agent`: además del scaffold escribe `README.md`, `ARCHITECTURE.md`, `DESIGN.md` y `docs/README.md` con los `[TODO]` para que el agente los complete. También se activa solo cuando detecta un agente (`CLAUDECODE`, `OPENCODE`, `CODEX_*`, `T3CODE_CLI_PATH`, ...).
+- `--update`: actualiza la copia global instalada con `git fetch` + `git merge --ff-only origin <rama>`, informa versión y commit antes/después y corre `bun install` si cambiaron `package.json` o `bun.lock`. Sale 0 si actualizó o ya estaba al día, 1 si falla (por ejemplo, cambios locales).
 
 ## Qué crea
 
@@ -32,7 +34,7 @@ bun install
 bun run check
 ```
 
-El comando instalado corre TypeScript directo con Bun; para que cualquier cambio de `new-app.ts`, `baseline.ts` o `configs/` aplique al instante, el paquete global apunta con junction/symlink a esta carpeta (sin copia ni build intermedio).
+El comando instalado corre TypeScript directo con Bun. `project --update` actualiza la copia instalada (`~/.bun/install/global/node_modules/project`) con `git fetch` + `git merge --ff-only` e informa versión y commit antes/después; si cambiaron dependencias corre `bun install`. Si el global es un junction/symlink a esta carpeta, el update igual funciona sobre el repo local.
 
 ## Publicar el repo nuevo
 
