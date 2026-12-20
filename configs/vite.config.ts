@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react-swc'
 import tailwindcss from '@tailwindcss/vite'
+import { annotate } from '@wefaber/annotate'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
-import { annotate } from './tools/annotate.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
