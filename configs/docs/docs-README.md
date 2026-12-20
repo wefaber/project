@@ -5,4 +5,5 @@
 | [README.md](../README.md)             | What the project is and how to run it                                |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | Shape, data, quality gates and deploy                                |
 | [DESIGN.md](../DESIGN.md)             | Theme, components, screens and motion                                |
+| [memory/index.md](../memory/index.md) | Project memory for agents: overview, decisions, ways of working      |
 | `adr/`                                | Decisions that deviate from the house standards (create when needed) |

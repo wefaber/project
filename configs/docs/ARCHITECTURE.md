@@ -19,6 +19,7 @@ Extends the WeFaber house architecture (`~/.claude/standards/ARCHITECTURE.md`). 
 ```text
 src/          application code
 fixes/        annotations saved from dev (fixes/annotations/<project>/<timestamp>.json)
+memory/       project-local memory for agents (index, overview, decisions, ways-of-working, learnings)
 docs/         documentation and ADRs
 ```
 

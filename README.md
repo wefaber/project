@@ -19,6 +19,7 @@ project <nombre> [--docs] [--agent]
 - Scripts: `typecheck`, `lint`, `format`, `format:check`, `test`, `quality` (`wefaber-quality src --max-issues 0`), `slop` (`wefaber-slop src --max-slop 15`) y `check` (corre todo).
 - CI `.github/workflows/checks.yml` llamando al workflow reusable de `wefaber/.github` (`ci.yml@main`), así quality y slop corren también en GitHub.
 - Anotación de UI en dev con `@wefaber/annotate`: `Alt+Shift+A` marca un elemento; al guardar crea un JSON histórico en `fixes/annotations/<proyecto>/<timestamp>.json` (un archivo por guardado) y además exporta MD/JSON. Solo existe en `vite dev`.
+- Memoria propia del proyecto en `memory/` (`index.md`, `overview.md`, `decisions.md`, `ways-of-working.md`, `learnings.md`), con el mismo formato que la memoria compartida (frontmatter `name`/`description`), para que los agentes lean y actualicen ahí el conocimiento durable del repo. Se crea siempre, con o sin `--docs`.
 - Git: `main` + `dev` (queda en `dev`) con commit inicial `chore: scaffold inicial [v0.0.0]`.
 - `docs` completos cuando lo usa un agente o se pasa `--docs`.
 - TypeScript 7 latest y `@wefaber/quality@^0.2.0` (API nueva `typescript/async` + `typescript/ast`, compatible con Bun en Linux).
