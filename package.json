@@ -1,6 +1,6 @@
 {
   "name": "@wefaber/project",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": false,
   "type": "module",
   "description": "WeFaber project scaffold: Vite + React 19 + TS (SWC), Tailwind v4, @wefaber/tokens + @wefaber/ui + RuneIcons, oxlint/oxfmt, quality + slop gates, dev annotations, project memory, docs y CI de la casa",
@@ -13,6 +13,7 @@
     "merge-hook.ts",
     "baseline.ts",
     "memory.ts",
+    "self-update.ts",
     "configs"
   ],
   "scripts": {

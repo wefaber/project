@@ -2,7 +2,7 @@
 // Crea un proyecto Vite base: React + TypeScript, SWC, Oxlint, Tailwind v4,
 // @wefaber/tokens + @wefaber/ui + runeicons-react, motion, animejs, oxfmt,
 // quality + slop gates y la herramienta de anotación en dev.
-// Uso: project <nombre> [--docs] [--agent]
+// Uso: project <nombre> [--docs] [--agent] | project --update
 
 import {
   copyFileSync,
@@ -21,15 +21,21 @@ import {
 } from './baseline.ts'
 import { installMergePolicyHook } from './merge-hook.ts'
 import { MEMORY_FILES, renderMemoryFile } from './memory.ts'
+import { selfUpdate } from './self-update.ts'
 
 const TEMPLATE = 'react-ts'
 const CONFIGS = resolve(import.meta.dir, 'configs')
 
 const argv = process.argv.slice(2)
 const flags = new Set(argv.filter((a) => a.startsWith('--')))
+if (flags.has('--update')) {
+  process.exit(selfUpdate(import.meta.dir, 'project'))
+}
 const name = argv.find((a) => !a.startsWith('--'))
 if (!name || name.startsWith('-')) {
-  console.error('Uso: project <nombre-del-proyecto> [--docs] [--agent]')
+  console.error(
+    'Uso: project <nombre-del-proyecto> [--docs] [--agent] | project --update',
+  )
   process.exit(1)
 }
 
